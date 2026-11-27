@@ -8,6 +8,7 @@ import {
 } from 'firebase/firestore';
 import { httpsCallable } from 'firebase/functions';
 import { getDb, getFirebaseFunctions } from '@/src/lib/firebase';
+import { notifyPartnerWidgets } from '@/src/services/notifyWidgetSync';
 import { CoupleProfile } from '@/src/types/models';
 import { generateInviteCode, normalizeInviteCode } from '@/src/utils/inviteCode';
 
@@ -60,6 +61,18 @@ export async function updateRelationshipStartDate(
     updatedAt: Date.now(),
     updatedAtServer: serverTimestamp(),
   });
+
+  try {
+    const snap = await getDoc(couplesRef(coupleId));
+    const members = (snap.data()?.memberIds as string[] | undefined) || [];
+    void notifyPartnerWidgets({
+      reason: 'days',
+      targetUids: members,
+      coupleId,
+    });
+  } catch (error) {
+    console.warn('Could not notify days widgets', error);
+  }
 }
 
 export async function createInvite(): Promise<{ code: string; expiresAt: number }> {

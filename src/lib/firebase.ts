@@ -1,8 +1,9 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { FirebaseApp, getApp, getApps, initializeApp } from 'firebase/app';
 import { Auth, getAuth, initializeAuth } from 'firebase/auth';
-import { Firestore, getFirestore } from 'firebase/firestore';
+import { Firestore, getFirestore, initializeFirestore } from 'firebase/firestore';
 import { Functions, getFunctions } from 'firebase/functions';
+import { Platform } from 'react-native';
 import googleServices from '../../google-services.json';
 
 type GoogleServices = {
@@ -76,7 +77,24 @@ export function getFirebaseAuth(): Auth {
 
 export function getDb(): Firestore {
   if (db) return db;
-  db = getFirestore(ensureApp());
+
+  const firebaseApp = ensureApp();
+
+  // React Native's networking stack often breaks Firestore's default WebChannel
+  // transport (Listen stream errors / "Could not reach Cloud Firestore backend"
+  // right after splash). Force long-polling on native; keep default on web.
+  if (Platform.OS !== 'web') {
+    try {
+      db = initializeFirestore(firebaseApp, {
+        experimentalForceLongPolling: true,
+      });
+      return db;
+    } catch {
+      // Already initialized in this JS runtime (Fast Refresh / HMR).
+    }
+  }
+
+  db = getFirestore(firebaseApp);
   return db;
 }
 

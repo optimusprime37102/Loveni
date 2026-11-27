@@ -1,4 +1,4 @@
-import { Divider, HStack, Spacer, Text, VStack } from '@expo/ui/swift-ui';
+import { HStack, Spacer, Text, VStack } from '@expo/ui/swift-ui';
 import {
   background,
   clipShape,
@@ -13,6 +13,7 @@ import { createWidget, type WidgetEnvironment } from 'expo-widgets';
 type LoveNoteWidgetProps = {
   title: string;
   line: string;
+  cardBgUri: string;
 };
 
 const LoveNoteWidgetLayout = (
@@ -26,7 +27,7 @@ const LoveNoteWidgetLayout = (
   return (
     <HStack
       modifiers={[
-        containerBackground('#2A1A24', 'widget'),
+        containerBackground('#2E1C28', 'widget'),
         padding({ all: 10 }),
         frame({ maxWidth: 999, maxHeight: 999 }),
       ]}
@@ -44,12 +45,15 @@ const LoveNoteWidgetLayout = (
         ✉
       </Text>
 
-      <Divider
+      <Text
         modifiers={[
-          padding({ horizontal: 8, vertical: 4 }),
-          foregroundStyle('#55FFFFFF'),
+          frame({ width: 1, height: 28 }),
+          background('#D4C0CA'),
+          padding({ horizontal: 10 }),
         ]}
-      />
+      >
+        {' '}
+      </Text>
 
       <VStack modifiers={[frame({ maxWidth: 999 })]}>
         <Text modifiers={[font({ size: 12 }), foregroundStyle('#D9C4CF')]}>{title}</Text>
@@ -67,4 +71,5 @@ const LoveNoteWidgetLayout = (
 export default createWidget('LoveNoteWidget', LoveNoteWidgetLayout, {
   title: "Today's Note",
   line: "Can't wait to see you ♡",
+  cardBgUri: '',
 });

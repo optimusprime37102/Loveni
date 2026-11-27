@@ -17,6 +17,8 @@ import { useEffect, useRef, useState } from 'react';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import 'react-native-reanimated';
 
+import { HomeWidgetSync } from '@/src/components/HomeWidgetSync';
+import { PushTokenRegistrar } from '@/src/components/PushTokenRegistrar';
 import { SplashView, SPLASH_MS } from '@/src/components/SplashView';
 import { AuthProvider, useAuth } from '@/src/contexts/AuthContext';
 import { CoupleProvider } from '@/src/contexts/CoupleContext';
@@ -49,6 +51,8 @@ export default function RootLayout() {
       <ThemeProvider>
         <AuthProvider>
           <CoupleProvider>
+            <PushTokenRegistrar />
+            <HomeWidgetSync />
             <AppEntry />
           </CoupleProvider>
         </AuthProvider>

@@ -7,7 +7,7 @@ import { palette } from '@/src/theme/colors';
 import { radii, spacing } from '@/src/theme/spacing';
 import { fonts } from '@/src/theme/typography';
 import { UserProfile } from '@/src/types/models';
-import { format, parseISO, isValid } from 'date-fns';
+import { format, isValid, parseISO } from 'date-fns';
 import { router } from 'expo-router';
 import { SymbolView } from 'expo-symbols';
 import { useEffect } from 'react';

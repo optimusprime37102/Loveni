@@ -18,7 +18,6 @@ import { Text } from '@/src/components/ui/Text';
 import { useAuth } from '@/src/contexts/AuthContext';
 import { useCouple } from '@/src/contexts/CoupleContext';
 import { useTheme } from '@/src/contexts/ThemeContext';
-import { useSyncHomeWidgets } from '@/src/hooks/useSyncHomeWidgets';
 import { subscribeLoveNotes } from '@/src/services/notesService';
 import { LoveNote } from '@/src/types/models';
 import { fonts } from '@/src/theme/typography';
@@ -50,15 +49,6 @@ export default function HomeScreen() {
     );
     return unsub;
   }, [couple?.id]);
-
-  useSyncHomeWidgets({
-    me: profile,
-    partner,
-    startDate: couple?.startDate ?? null,
-    note: latestNote,
-    connected: isConnected,
-    enabled: Boolean(profile) && !(profile?.coupleId && (coupleLoading || notesLoading)),
-  });
 
   if (!profile || (profile.coupleId && (coupleLoading || notesLoading))) {
     return (

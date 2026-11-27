@@ -43,11 +43,22 @@
       "@react-native-community/datetimepicker",
       "expo-asset",
       [
+        "expo-notifications",
+        {
+          "icon": "./assets/images/icon.png",
+          "color": "#F25F82",
+          "defaultChannel": "widget-sync",
+          "enableBackgroundRemoteNotifications": true
+        }
+      ],
+      "expo-task-manager",
+      [
         "expo-widgets",
         {
           "bundleIdentifier": "com.loveni.app.widgets",
           "groupIdentifier": "group.com.loveni.app",
           "enableAndroid": true,
+          "enablePushNotifications": true,
           "widgets": [
             {
               "name": "DaysTogetherWidget",
@@ -55,13 +66,15 @@
               "description": "See how many days you have been together and your anniversary.",
               "ios": {
                 "contentMarginsDisabled": true,
-                "supportedFamilies": ["systemMedium"],
+                "supportedFamilies": [
+                  "systemMedium"
+                ],
                 "initialLayout": "./src/widgets/DaysTogetherWidget.ios.tsx"
               },
               "android": {
                 "targetCellWidth": 4,
                 "targetCellHeight": 2,
-                "minWidth": 250,
+                "minWidth": 180,
                 "minHeight": 110,
                 "resizeMode": "horizontal",
                 "initialLayout": "./src/widgets/DaysTogetherWidget.android.tsx"
@@ -73,7 +86,9 @@
               "description": "See your partner's mood at a glance.",
               "ios": {
                 "contentMarginsDisabled": true,
-                "supportedFamilies": ["systemMedium"],
+                "supportedFamilies": [
+                  "systemMedium"
+                ],
                 "initialLayout": "./src/widgets/MoodTodayWidget.ios.tsx"
               },
               "android": {
@@ -91,7 +106,9 @@
               "description": "A peek at your latest love note.",
               "ios": {
                 "contentMarginsDisabled": true,
-                "supportedFamilies": ["systemMedium"],
+                "supportedFamilies": [
+                  "systemMedium"
+                ],
                 "initialLayout": "./src/widgets/LoveNoteWidget.ios.tsx"
               },
               "android": {
@@ -106,13 +123,40 @@
           ]
         }
       ],
-      "./plugins/withLoveniWidgetPreviews.js"
+      "./plugins/withLoveniWidgetSizeEnv.js",
+      "./plugins/withLoveniWidgetPreviews.js",
+      "expo-background-task"
     ],
     "experiments": {
       "typedRoutes": true
     },
     "extra": {
-      "router": {}
-    }
+      "router": {
+        "asyncRoutes": {
+          "web": true
+        }
+      },
+      "eas": {
+        "build": {
+          "experimental": {
+            "ios": {
+              "appExtensions": [
+                {
+                  "targetName": "ExpoWidgetsTarget",
+                  "bundleIdentifier": "com.loveni.app.widgets",
+                  "entitlements": {
+                    "com.apple.security.application-groups": [
+                      "group.com.loveni.app"
+                    ]
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "projectId": "bcde4b9b-6686-4cf3-9bf6-d4ef4bef1398"
+      }
+    },
+    "owner": "optimus_prime37102-org"
   }
 }

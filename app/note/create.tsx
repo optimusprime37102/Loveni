@@ -48,7 +48,11 @@ export default function CreateNoteScreen() {
     try {
       setLoading(true);
       if (isEditing && noteId) {
-        await updateLoveNote(noteId, text);
+        await updateLoveNote(noteId, text, {
+          fromUid: profile.uid,
+          toUid: partner.uid,
+          coupleId: couple.id,
+        });
       } else {
         await sendLoveNote({
           coupleId: couple.id,

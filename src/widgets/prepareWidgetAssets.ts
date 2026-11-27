@@ -4,6 +4,9 @@ import { Platform } from 'react-native';
 import { widgetsDirectory } from 'expo-widgets';
 
 export type WidgetAssetUris = {
+  cardGradientUri: string;
+  calendarHeartIconUri: string;
+  heartIconUri: string;
   daysBgUri: string;
   moodBgUri: string;
   notesBgUri: string;
@@ -24,10 +27,31 @@ let cached: Promise<WidgetAssetUris> | null = null;
 
 export function prepareWidgetAssets(): Promise<WidgetAssetUris> {
   if (Platform.OS === 'web') {
-    return Promise.resolve({ daysBgUri: '', moodBgUri: '', notesBgUri: '' });
+    return Promise.resolve({
+      cardGradientUri: '',
+      calendarHeartIconUri: '',
+      heartIconUri: '',
+      daysBgUri: '',
+      moodBgUri: '',
+      notesBgUri: '',
+    });
   }
   if (!cached) {
     cached = Promise.all([
+      ensureImageInSharedStorage(
+        // Bump shared filename when the gradient asset changes so widgets refresh.
+        'widget_card_gradient_plum_v1.png',
+        require('../../assets/images/widgets/widget_card_gradient.png')
+      ),
+      ensureImageInSharedStorage(
+        // Small raster sizes — full 512px icons fail/clip in widget Image.
+        'calendar_heart_icon_sm_v1.png',
+        require('../../assets/images/widgets/calendar_heart_icon_sm.png')
+      ),
+      ensureImageInSharedStorage(
+        'heart_icon_sm_v1.png',
+        require('../../assets/images/widgets/heart_icon_sm.png')
+      ),
       ensureImageInSharedStorage(
         'days_widget_bg.png',
         require('../../assets/images/days_widget_bg.png')
@@ -40,11 +64,23 @@ export function prepareWidgetAssets(): Promise<WidgetAssetUris> {
         'notes_widget_bg.png',
         require('../../assets/images/notes_widget_bg.png')
       ),
-    ]).then(([daysBgUri, moodBgUri, notesBgUri]) => ({
-      daysBgUri,
-      moodBgUri,
-      notesBgUri,
-    }));
+    ]).then(
+      ([
+        cardGradientUri,
+        calendarHeartIconUri,
+        heartIconUri,
+        daysBgUri,
+        moodBgUri,
+        notesBgUri,
+      ]) => ({
+        cardGradientUri,
+        calendarHeartIconUri,
+        heartIconUri,
+        daysBgUri,
+        moodBgUri,
+        notesBgUri,
+      })
+    );
   }
   return cached;
 }

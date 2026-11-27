@@ -2,6 +2,7 @@ import {
   addDoc,
   collection,
   doc,
+  getDoc,
   limit,
   onSnapshot,
   orderBy,
@@ -12,6 +13,7 @@ import {
   Unsubscribe,
 } from 'firebase/firestore';
 import { getDb } from '@/src/lib/firebase';
+import { notifyPartnerWidgets } from '@/src/services/notifyWidgetSync';
 import { LoveNote } from '@/src/types/models';
 
 function mapNote(id: string, data: Record<string, unknown>): LoveNote {
@@ -24,6 +26,20 @@ function mapNote(id: string, data: Record<string, unknown>): LoveNote {
     createdAt: typeof data.createdAt === 'number' ? data.createdAt : Date.now(),
     deleted: Boolean(data.deleted),
   };
+}
+
+async function wakeNoteWidgets(memberIds: string[], coupleId?: string) {
+  const targets = [...new Set(memberIds.filter(Boolean))];
+  if (!targets.length) return;
+  try {
+    await notifyPartnerWidgets({
+      reason: 'note',
+      targetUids: targets,
+      coupleId,
+    });
+  } catch (error) {
+    console.warn('Could not notify note widgets', error);
+  }
 }
 
 export function subscribeLoveNotes(
@@ -70,10 +86,15 @@ export async function sendLoveNote(input: {
     createdAtServer: serverTimestamp(),
   });
 
+  void wakeNoteWidgets([input.fromUid, input.toUid], input.coupleId);
   return ref.id;
 }
 
-export async function updateLoveNote(noteId: string, text: string): Promise<void> {
+export async function updateLoveNote(
+  noteId: string,
+  text: string,
+  notify?: { fromUid: string; toUid: string; coupleId?: string }
+): Promise<void> {
   const trimmed = text.trim();
   if (!trimmed) throw new Error('Write a little something first');
   if (trimmed.length > 500) throw new Error('Notes can be up to 500 characters');
@@ -82,11 +103,42 @@ export async function updateLoveNote(noteId: string, text: string): Promise<void
     text: trimmed,
     updatedAt: Date.now(),
   });
+
+  if (notify) {
+    void wakeNoteWidgets([notify.fromUid, notify.toUid], notify.coupleId);
+    return;
+  }
+
+  try {
+    const snap = await getDoc(doc(getDb(), 'notes', noteId));
+    const data = snap.data() as Record<string, unknown> | undefined;
+    void wakeNoteWidgets(
+      [String(data?.fromUid ?? ''), String(data?.toUid ?? '')],
+      String(data?.coupleId ?? '')
+    );
+  } catch (error) {
+    console.warn('Could not notify note widgets', error);
+  }
 }
 
 export async function deleteLoveNote(noteId: string): Promise<void> {
+  let fromUid = '';
+  let toUid = '';
+  let coupleId = '';
+  try {
+    const snap = await getDoc(doc(getDb(), 'notes', noteId));
+    const data = snap.data() as Record<string, unknown> | undefined;
+    fromUid = String(data?.fromUid ?? '');
+    toUid = String(data?.toUid ?? '');
+    coupleId = String(data?.coupleId ?? '');
+  } catch {
+    // Soft-delete still proceeds.
+  }
+
   await updateDoc(doc(getDb(), 'notes', noteId), {
     deleted: true,
     deletedAt: Date.now(),
   });
+
+  void wakeNoteWidgets([fromUid, toUid], coupleId);
 }

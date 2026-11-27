@@ -56,22 +56,38 @@ npx -y firebase-tools@latest use <your-project-id>
 npx -y firebase-tools@latest deploy --only firestore:rules,firestore:indexes
 ```
 
-### Pairing modes
+### Pairing modes (Spark-friendly)
 
 | `EXPO_PUBLIC_PAIRING_MODE` | Behavior |
 | --- | --- |
-| `client` (default) | Atomic Firestore transactions in the app. Works in Expo Go after rules deploy. |
-| `functions` | Uses callable Cloud Functions for pairing. Optional for production. |
+| `client` (default) | Atomic Firestore transactions in the app. **Use this on Firebase Spark.** |
+| `functions` | Callable Cloud Functions for pairing. Requires Blaze — optional only. |
 
-Deploy functions (optional):
+Widget sync does **not** use Cloud Functions. It stays on Spark via client Expo Push.
+
+### Home-screen widgets (Spark-only sync)
+
+Central engine (`src/widgets/sync/` + `src/services/notifyWidgetSync.ts`):
+
+1. **Foreground** — Firestore listeners → deduped `syncWidgets`
+2. **Silent Expo/FCM wake** — after mood/note/days writes, sender posts a **data-only** Expo Push to partner (+ self) devices → background task → secure Firestore fetch → widgets (no banner/body)
+3. **Periodic fallback** — `expo-background-task` (requests ~15 min minimum; OS schedules) if a push was missed
+4. **Local days** — day count / anniversary recalculated on device from cached `startDate` (no extra Firebase reads)
+5. **Resume refresh** — every return to foreground re-syncs (covers Doze / OEM delays)
+
+Push tokens live in `users/{uid}/pushTokens/*` (self write; self + partner read). Payloads never include moods, notes, or credentials.
+
+Setup (physical Android device required for reliable background wakes):
 
 ```bash
-cd functions
-npm install
-npm run build
-cd ..
-npx -y firebase-tools@latest deploy --only functions
+npx eas-cli@latest login && npx eas-cli@latest init
+# Set extra.eas.projectId in app.json, then upload FCM server key / FCM V1 at:
+# https://expo.dev → project → credentials → Android
+npm run firebase:rules
+npm run android:rebuild
 ```
+
+> Android cannot truly *guarantee* silent delivery (Doze / force-stop / OEM battery savers). This stack maximizes delivery on Spark: high-priority headless push + periodic fallback + foreground catch-up.
 
 ## Test plan (two devices / accounts)
 
@@ -82,6 +98,16 @@ npx -y firebase-tools@latest deploy --only functions
 5. Send a love note; confirm realtime delivery + delete by sender.
 6. Share a mood; confirm partner mood card updates.
 7. Disconnect from Profile → Partner; confirm both return to connect flow.
+
+### Widget sync matrix (physical Android)
+
+| Partner app state | Expected |
+| --- | --- |
+| Foreground | Firestore listener updates widgets immediately |
+| Background | Silent push wakes JS task → widgets refresh |
+| Swiped away / killed | Silent push should still run headless task (OEM-dependent) |
+| Screen locked | High-priority FCM usually delivers; else next unlock / periodic / open |
+| Force-stopped (Settings) | No wakes until user opens the app again (OS limit) |
 
 ## Project structure
 
@@ -95,11 +121,12 @@ src/
   services/            Firebase feature services
   theme/               Design system
 firebase/              Firestore rules + indexes
-functions/             Optional pairing backend
+functions/             Optional pairing backend (Blaze only; not used for widgets)
 ```
 
 ## Notes
 
 - Keep secrets out of git if needed; `google-services.json` is the Android client config.
 - Production Android/iOS release builds are separate from Expo Go development.
-- Do not enable unsupported Expo Go background push for v1.0.
+- Widget silent push requires a **dev/production build** (not Expo Go) with FCM credentials on Expo.
+- Stay on Firebase **Spark**; widget wakes never need Blaze.

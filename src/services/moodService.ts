@@ -2,6 +2,7 @@ import {
   addDoc,
   collection,
   doc,
+  getDoc,
   limit,
   onSnapshot,
   orderBy,
@@ -12,6 +13,7 @@ import {
   Unsubscribe,
 } from 'firebase/firestore';
 import { getDb } from '@/src/lib/firebase';
+import { wakeCoupleWidgets } from '@/src/services/notifyWidgetSync';
 import { updateUserProfile } from '@/src/services/userService';
 import { MoodEmoji, MoodEntry } from '@/src/types/models';
 
@@ -25,6 +27,22 @@ function mapMood(id: string, data: Record<string, unknown>): MoodEntry {
     createdAt: typeof data.createdAt === 'number' ? data.createdAt : Date.now(),
     deleted: Boolean(data.deleted),
   };
+}
+
+async function wakeMoodWidgets(uid: string) {
+  try {
+    const snap = await getDoc(doc(getDb(), 'users', uid));
+    const data = snap.data() as Record<string, unknown> | undefined;
+    await wakeCoupleWidgets({
+      reason: 'mood',
+      myUid: uid,
+      partnerId: (data?.partnerId as string | null) ?? null,
+      coupleId: (data?.coupleId as string | null) ?? null,
+      includeSelf: true,
+    });
+  } catch (error) {
+    console.warn('Could not notify partner mood widgets', error);
+  }
 }
 
 export function subscribeMoodHistory(
@@ -80,6 +98,8 @@ export async function shareMood(input: {
     moodMessage: message,
     moodUpdatedAt: now,
   });
+
+  void wakeMoodWidgets(input.uid);
 }
 
 export async function updateMoodEntry(input: {
@@ -106,11 +126,25 @@ export async function updateMoodEntry(input: {
     moodMessage: message,
     moodUpdatedAt: now,
   });
+
+  void wakeMoodWidgets(input.uid);
 }
 
-export async function deleteMoodEntry(moodId: string): Promise<void> {
+export async function deleteMoodEntry(moodId: string, uid?: string): Promise<void> {
+  let ownerUid = uid ?? '';
+  if (!ownerUid) {
+    try {
+      const snap = await getDoc(doc(getDb(), 'moods', moodId));
+      ownerUid = String(snap.data()?.uid ?? '');
+    } catch {
+      // Soft-delete still proceeds.
+    }
+  }
+
   await updateDoc(doc(getDb(), 'moods', moodId), {
     deleted: true,
     deletedAt: Date.now(),
   });
+
+  if (ownerUid) void wakeMoodWidgets(ownerUid);
 }

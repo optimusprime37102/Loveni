@@ -1,10 +1,10 @@
-import { Box, Column, Row, Spacer, Text } from '@expo/ui/jetpack-compose';
+import { Box, Column, Image, Row, Spacer, Text } from '@expo/ui/jetpack-compose';
 import {
   background,
   cornerRadius,
-  fillMaxHeight,
   fillMaxSize,
   fillMaxWidth,
+  height,
   padding,
   paddingAll,
   size,
@@ -17,69 +17,120 @@ type MoodTodayWidgetProps = {
   title: string;
   moodLabel: string;
   caption: string;
+  emoji: string;
+  cardBgUri: string;
 };
 
 const MoodTodayWidgetLayout = (props: MoodTodayWidgetProps) => {
   'widget';
   const title = props.title || "Partner's Mood";
   const moodLabel = props.moodLabel || 'Happy';
-  const caption = props.caption || 'Feeling really good today! ♡';
+  const caption = (props.caption || '').trim();
+  const emoji = props.emoji || '😊';
+  const cardBgUri = props.cardBgUri || '';
+  const hasCaption = caption.length > 0;
 
   return (
-    <Row
-      verticalAlignment="center"
+    <Box
       modifiers={[
         fillMaxSize(),
-        background('#2A1A24'),
+        background('#211725'),
         cornerRadius(20),
-        paddingAll(10),
       ]}
     >
-      <Box
-        modifiers={[
-          size(40, 40),
-          cornerRadius(12),
-          background('#FFB0C4'),
-          paddingAll(8),
-        ]}
+      {cardBgUri ? (
+        <Image
+          source={{ uri: cardBgUri }}
+          contentScale="fillBounds"
+          contentDescription={null}
+          modifiers={[fillMaxSize(), cornerRadius(20)]}
+        />
+      ) : null}
+
+      <Row
+        verticalAlignment="center"
+        modifiers={[fillMaxSize(), paddingAll(10)]}
       >
-        <Text color="#1A1014" style={{ fontSize: 18, textAlign: 'center' }}>
-          ☺
-        </Text>
-      </Box>
+        <Box
+          contentAlignment="center"
+          modifiers={[
+            size(40, 40),
+            cornerRadius(12),
+            background('#FFB0C4'),
+          ]}
+        >
+          <Text
+            color="#1A1014"
+            style={{ fontSize: 18, textAlign: 'center', lineHeight: 22 }}
+          >
+            {emoji}
+          </Text>
+        </Box>
 
-      <Column modifiers={[fillMaxHeight(), padding(8, 6, 8, 6)]}>
-        <Box modifiers={[width(1), fillMaxHeight(), background('#55FFFFFF')]} />
-      </Column>
+        <Box modifiers={[width(10), height(1)]} />
+        <Box
+          modifiers={[
+            width(1),
+            height(28),
+            background('#D4C0CA'),
+            cornerRadius(1),
+          ]}
+        />
+        <Box modifiers={[width(10), height(1)]} />
 
-      <Column modifiers={[padding(0, 0, 8, 0)]}>
-        <Text color="#D9C4CF" style={{ fontSize: 12 }}>
-          {title}
-        </Text>
-        <Text color="#FFFFFF" style={{ fontSize: 17, fontWeight: 'bold' }}>
-          {moodLabel}
-        </Text>
-      </Column>
+        <Column modifiers={[padding(0, 0, 4, 0)]}>
+          <Text color="#D9C4CF" style={{ fontSize: 12 }}>
+            {title}
+          </Text>
+          <Text color="#FFFFFF" style={{ fontSize: 17, fontWeight: 'bold' }}>
+            {moodLabel}
+          </Text>
+        </Column>
 
-      <Column modifiers={[fillMaxHeight(), padding(0, 6, 8, 6)]}>
-        <Box modifiers={[width(1), fillMaxHeight(), background('#55FFFFFF')]} />
-      </Column>
+        {hasCaption ? (
+          <Box modifiers={[width(10), height(1)]} />
+        ) : null}
+        {hasCaption ? (
+          <Box
+            modifiers={[
+              width(1),
+              height(28),
+              background('#D4C0CA'),
+              cornerRadius(1),
+            ]}
+          />
+        ) : null}
+        {hasCaption ? (
+          <Box modifiers={[width(10), height(1)]} />
+        ) : null}
 
-      <Row verticalAlignment="center" modifiers={[weight(1), fillMaxWidth()]}>
-        <Text color="#FF8FBF" style={{ fontSize: 11 }}>
-          ✦✦{' '}
-        </Text>
-        <Text color="#FFFFFF" style={{ fontSize: 13 }} maxLines={2} overflow="ellipsis">
-          {caption}
-        </Text>
-        <Spacer modifiers={[weight(1)]} />
+        {hasCaption ? (
+          <Row verticalAlignment="center" modifiers={[weight(1), fillMaxWidth()]}>
+            <Text color="#FF8FBF" style={{ fontSize: 12 }}>
+              ✨{' '}
+            </Text>
+            <Text
+              color="#FFFFFF"
+              style={{ fontSize: 13 }}
+              maxLines={2}
+              overflow="ellipsis"
+            >
+              {caption}
+            </Text>
+            <Spacer modifiers={[weight(1)]} />
+          </Row>
+        ) : (
+          <Spacer modifiers={[weight(1)]} />
+        )}
       </Row>
-    </Row>
+    </Box>
   );
 };
 
 export default createWidget('MoodTodayWidget', MoodTodayWidgetLayout, {
   title: "Aeni's Mood",
   moodLabel: 'Happy',
-  caption: 'Feeling really good today! ♡',
+  caption: 'No note yet',
+  emoji: '😊',
+  cardBgUri: '',
 });
