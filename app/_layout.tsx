@@ -115,6 +115,8 @@ function RootNavigator() {
         <Stack.Screen name="relationship/edit" options={{ presentation: 'modal' }} />
         <Stack.Screen name="widgets/add" options={{ presentation: 'modal' }} />
         <Stack.Screen name="partner/manage" />
+        <Stack.Screen name="account" />
+        <Stack.Screen name="edit-profile" />
         <Stack.Screen name="settings" />
       </Stack>
     </>

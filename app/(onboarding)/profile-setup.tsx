@@ -37,6 +37,14 @@ export default function ProfileSetupScreen() {
       setLoading(true);
       await completeProfileSetup(user.uid, name, avatarId);
       haptics.success();
+      if (profile?.onboardingComplete) {
+        if (router.canGoBack()) {
+          router.back();
+        } else {
+          router.replace('/(tabs)/profile');
+        }
+        return;
+      }
       router.replace('/(onboarding)/connect-partner');
     } catch (e: unknown) {
       Alert.alert('Could not save profile', (e as Error).message);

@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="863" height="1822" viewBox="0 0 863 1822" fill="none">
+  <title>Loveni light blush settings background</title>
+  <desc>Editable vector background with blush-pink gradients, a soft curved top accent, two outlined hearts at the top right, and shallow bottom waves with two outlined hearts at the lower left. No text, cards or UI controls.</desc>
+  <defs>
+    <linearGradient id="base" x1="0" y1="0" x2="863" y2="1822" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FDE4EE"/>
+      <stop offset=".19" stop-color="#FFEAF3"/>
+      <stop offset=".55" stop-color="#FEEEF7"/>
+      <stop offset="1" stop-color="#FCEAF3"/>
+    </linearGradient>
+    <radialGradient id="blushTop" cx="0" cy="0" r="1" gradientTransform="translate(300 157) rotate(90) scale(365 645)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F8C7DF" stop-opacity=".67"/>
+      <stop offset=".45" stop-color="#F9D6E5" stop-opacity=".46"/>
+      <stop offset="1" stop-color="#FFF1F7" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="blushRight" cx="0" cy="0" r="1" gradientTransform="translate(852 247) rotate(90) scale(480 360)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFAFD1" stop-opacity=".48"/>
+      <stop offset="1" stop-color="#FFDAE9" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="blushBottom" cx="0" cy="0" r="1" gradientTransform="translate(795 1679) rotate(90) scale(340 430)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFC9DE" stop-opacity=".36"/>
+      <stop offset="1" stop-color="#FFE8F2" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="topBlob" x1="477" y1="-31" x2="912" y2="241" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FAD3E4"/>
+      <stop offset=".47" stop-color="#FFA4CC"/>
+      <stop offset="1" stop-color="#FFD8E8"/>
+    </linearGradient>
+    <linearGradient id="topInner" x1="738" y1="45" x2="834" y2="195" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFD4E6"/>
+      <stop offset="1" stop-color="#FFB5D4" stop-opacity=".65"/>
+    </linearGradient>
+    <linearGradient id="topHorizon" x1="109" y1="161" x2="795" y2="294" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FCD5E8" stop-opacity=".7"/>
+      <stop offset=".6" stop-color="#FAD4E7" stop-opacity=".27"/>
+      <stop offset="1" stop-color="#FCD7E6" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="bottomFront" x1="0" y1="1672" x2="837" y2="1860" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F9E1EE"/>
+      <stop offset=".5" stop-color="#FBD6E8"/>
+      <stop offset="1" stop-color="#FE8BBD"/>
+    </linearGradient>
+    <linearGradient id="bottomBack" x1="0" y1="1599" x2="863" y2="1822" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FEE8F2"/>
+      <stop offset=".44" stop-color="#FBDDEB"/>
+      <stop offset=".8" stop-color="#FAC7E0"/>
+      <stop offset="1" stop-color="#FFBAD8"/>
+    </linearGradient>
+    <linearGradient id="heartOutline" x1="0" y1="0" x2="45" y2="40" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FF8DBB"/>
+      <stop offset=".48" stop-color="#F65AA1"/>
+      <stop offset="1" stop-color="#D8186B"/>
+    </linearGradient>
+    <filter id="softGlow" x="-30%" y="-40%" width="160%" height="180%">
+      <feGaussianBlur stdDeviation="2.2"/>
+    </filter>
+    <g id="outlineHeart">
+      <path d="M22 39.3C19.4 37 2.5 23.2 2.5 12.8C2.5 6.5 6.9 2.6 12.8 2.6C17.1 2.6 20.2 5 22 8.5C23.8 5 27.2 2.6 31.3 2.6C37.2 2.6 41.6 6.5 41.6 12.8C41.6 23.2 24.6 37 22 39.3Z" stroke="url(#heartOutline)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+  </defs>
+  <!-- full-bleed blush screen, no white margins -->
+  <rect width="863" height="1822" fill="url(#base)"/>
+  <rect width="863" height="620" fill="url(#blushTop)"/>
+  <rect x="470" width="393" height="720" fill="url(#blushRight)"/>
+  <rect x="345" y="1440" width="518" height="382" fill="url(#blushBottom)"/>
+
+  <!-- exact same upper-right swept blush corner -->
+  <path d="M643 0H863V73C793 76 746 106 695 139C621 186 548 195 457 186C554 164 614 95 643 0Z" fill="url(#topBlob)"/>
+  <!-- inner gentle arc running from the top right down to the center -->
+  <path d="M863 73C805 75 757 101 708 132C641 175 575 190 503 194C596 205 679 164 755 124C802 99 832 95 863 104V73Z" fill="url(#topInner)" opacity=".79"/>
+  <path d="M0 224C88 191 160 172 257 175C355 180 428 198 492 191C568 181 636 148 711 116C646 172 558 229 440 255C329 279 181 254 0 298V224Z" fill="url(#topHorizon)" opacity=".78"/>
+  <!-- fine light highlight on the upper wave -->
+  <path d="M0 224C82 190 169 173 253 175C363 174 430 197 498 190C567 182 646 152 716 118" stroke="#FFF4F9" stroke-width="2.5" opacity=".5"/>
+
+  <!-- two fine heart doodles at upper right (no filled hearts) -->
+  <g transform="translate(682 150) rotate(-8 22 21)" opacity=".68">
+    <use href="#outlineHeart" stroke="#F69CBC"/>
+  </g>
+  <g transform="translate(739 145) rotate(7 22 21)" opacity=".98">
+    <use href="#outlineHeart"/>
+  </g>
+  <circle cx="736" cy="187" r="2.2" fill="#EE83AE" opacity=".8"/>
+
+  <!-- two long, softly layered sweeping curves at the bottom -->
+  <path d="M0 1635C144 1657 256 1739 395 1736C528 1733 638 1661 743 1610C794 1586 833 1578 863 1587V1822H0V1635Z" fill="url(#bottomBack)" opacity=".82"/>
+  <path d="M0 1631C155 1667 271 1736 404 1738C538 1740 638 1666 745 1614C798 1589 838 1584 863 1587" stroke="#FFF5F8" stroke-width="3.7" opacity=".62"/>
+  <path d="M0 1693C144 1745 235 1797 385 1810C494 1819 580 1795 652 1753C745 1697 802 1664 863 1662V1822H0V1693Z" fill="url(#bottomFront)" opacity=".98"/>
+  <path d="M0 1692C158 1748 238 1798 387 1810C483 1818 578 1796 655 1751C749 1696 803 1665 863 1662" stroke="#FFEAF3" stroke-width="2" opacity=".6"/>
+
+  <!-- outlined double hearts tucked into bottom-left wave -->
+  <g transform="translate(35 1647) rotate(-7 22 21)">
+    <use href="#outlineHeart"/>
+  </g>
+  <g transform="translate(78 1668) rotate(7 22 21) scale(.83)">
+    <use href="#outlineHeart"/>
+  </g>
+  <circle cx="76" cy="1680" r="2" fill="#F786B5" opacity=".7"/>
+</svg>

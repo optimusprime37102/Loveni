@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 128 128" fill="none" role="img" aria-label="Loveni pink heart calendar with rays">
+  <defs>
+    <linearGradient id="pink" x1="22" y1="25" x2="101" y2="102" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FF4C93"/>
+      <stop offset="0.56" stop-color="#FF167C"/>
+      <stop offset="1" stop-color="#F10067"/>
+    </linearGradient>
+    <linearGradient id="heart" x1="53" y1="65" x2="75" y2="84" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FF4C98"/>
+      <stop offset="1" stop-color="#F40070"/>
+    </linearGradient>
+  </defs>
+  <!-- True vector paths: no bitmap, no background -->
+  <g stroke="url(#pink)" stroke-width="6.2" stroke-linejoin="round" stroke-linecap="round">
+    <!-- Calendar box -->
+    <rect x="34" y="37" width="60" height="58" rx="10"/>
+    <!-- Binding rings -->
+    <path d="M51 29V47M77 29V47"/>
+    <!-- Header separation -->
+    <path d="M36 55H92"/>
+    <!-- Left rays -->
+    <path d="M21 61L11 54M19 77H7M22 93L12 100"/>
+    <!-- Right rays -->
+    <path d="M107 61L117 54M109 77H121M106 93L116 100"/>
+  </g>
+  <!-- Filled heart centered inside calendar -->
+  <path d="M64 69.7C60.2 63.7 51.8 64 49.1 70.1C45.7 77.8 53.4 83.5 64 91.0C74.6 83.5 82.3 77.8 78.9 70.1C76.2 64 67.8 63.7 64 69.7Z" fill="url(#heart)"/>
+</svg>

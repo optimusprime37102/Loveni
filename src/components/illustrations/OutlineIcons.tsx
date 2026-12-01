@@ -1,4 +1,12 @@
-import Svg, { G, Path, SvgProps } from 'react-native-svg';
+import Svg, {
+  Defs,
+  G,
+  LinearGradient,
+  Path,
+  Rect,
+  Stop,
+  SvgProps,
+} from 'react-native-svg';
 
 /** From assets/images/heart-icon.svg */
 export function HeartOutlineIcon({
@@ -21,6 +29,22 @@ export function HeartOutlineIcon({
   );
 }
 
+/** From assets/images/heart_filled_icon.svg */
+export function HeartFilledIcon({
+  size = 24,
+  color = '#CE2457',
+  ...props
+}: SvgProps & { size?: number; color?: string }) {
+  return (
+    <Svg width={size} height={size} viewBox="0 0 24 24" fill="none" {...props}>
+      <Path
+        d="M2 9.1371C2 14 6.01943 16.5914 8.96173 18.9109C10 19.7294 11 20.5 12 20.5C13 20.5 14 19.7294 15.0383 18.9109C17.9806 16.5914 22 14 22 9.1371C22 4.27416 16.4998 0.825464 12 5.50063C7.50016 0.825464 2 4.27416 2 9.1371Z"
+        fill={color}
+      />
+    </Svg>
+  );
+}
+
 /** From assets/images/letter_icon.svg */
 export function EnvelopeOutlineIcon({
   size = 26,
@@ -36,6 +60,66 @@ export function EnvelopeOutlineIcon({
           fill={color}
         />
       </G>
+    </Svg>
+  );
+}
+
+/** From assets/images/heart_calendar_icon.svg — no background circle */
+export function HeartCalendarIcon({
+  size = 64,
+  ...props
+}: SvgProps & { size?: number }) {
+  return (
+    <Svg
+      width={size}
+      height={size}
+      viewBox="6 18 116 116"
+      fill="none"
+      accessibilityLabel="Heart calendar"
+      {...props}
+    >
+      <Defs>
+        <LinearGradient
+          id="hcalPink"
+          x1="22"
+          y1="25"
+          x2="101"
+          y2="102"
+          gradientUnits="userSpaceOnUse"
+        >
+          <Stop stopColor="#FF4C93" />
+          <Stop offset={0.56} stopColor="#FF167C" />
+          <Stop offset={1} stopColor="#F10067" />
+        </LinearGradient>
+        <LinearGradient
+          id="hcalHeart"
+          x1="53"
+          y1="65"
+          x2="75"
+          y2="84"
+          gradientUnits="userSpaceOnUse"
+        >
+          <Stop stopColor="#FF4C98" />
+          <Stop offset={1} stopColor="#F40070" />
+        </LinearGradient>
+      </Defs>
+      <G
+        stroke="url(#hcalPink)"
+        strokeWidth={6.2}
+        strokeLinejoin="round"
+        strokeLinecap="round"
+        fill="none"
+      >
+        <Rect x="34" y="37" width="60" height="58" rx="10" />
+        <Path d="M51 29V47M77 29V47" />
+        <Path d="M36 55H92" />
+        <Path d="M21 61L11 54M19 77H7M22 93L12 100" />
+        <Path d="M107 61L117 54M109 77H121M106 93L116 100" />
+      </G>
+      <Path
+        d="M64 69.7C60.2 63.7 51.8 64 49.1 70.1C45.7 77.8 53.4 83.5 64 91.0C74.6 83.5 82.3 77.8 78.9 70.1C76.2 64 67.8 63.7 64 69.7Z"
+        fill="url(#hcalHeart)"
+      />
     </Svg>
   );
 }

@@ -117,3 +117,14 @@ export async function completeProfileSetup(
     onboardingComplete: true,
   });
 }
+
+export async function saveProfileEdits(input: {
+  uid: string;
+  displayName: string;
+  avatarId: AvatarId;
+}): Promise<void> {
+  await updateUserProfile(input.uid, {
+    displayName: input.displayName.trim(),
+    avatarId: input.avatarId,
+  });
+}
